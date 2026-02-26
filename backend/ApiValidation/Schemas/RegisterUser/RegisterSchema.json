@@ -1,0 +1,48 @@
+{
+  "title": "Register user",
+  "description": "describes properties required to register a user",
+  "type": "object",
+  "properties": {
+    "userId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9._]{8,12}$",
+      "description": "unique identity key (8-12 characters) created by user to access user's account. Can contain letters, numbers, and the special characters '.' and '_'"
+    },
+
+    "fullName": {
+      "type": "string",
+      "pattern": "^[a-zA-Z ]{1,}$",
+      "description": "full name of the account user"
+    },
+
+    "password": {
+      "type": "string",
+      "pattern": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[!@#$%^&*])[A-Za-z\\d!@#$%^&*]{8,}$",
+      "description": "user's password to authenticate"
+    },
+
+    "confirmPassword": {
+      "type": "string",
+      "pattern": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[!@#$%^&*])[A-Za-z\\d!@#$%^&*]{8,}$",
+      "description": "user's password to authenticate"
+    },
+    "organisationId": {
+      "type": "string",
+      "description": "organisationId to which the user belongs to"
+    },
+    "userRole": {
+      "type": "string",
+      "enum": ["superadmin", "manager"],
+      "default": "manager",
+      "description": "role of the user in the organisation. Can be either 'superadmin' or 'manager'. If not provided, defaults to 'manager'"
+    }
+  },
+  "required": [
+    "userId",
+    "fullName",
+    "password",
+    "confirmPassword",
+    "organisationId",
+    "userRole"
+  ]
+}

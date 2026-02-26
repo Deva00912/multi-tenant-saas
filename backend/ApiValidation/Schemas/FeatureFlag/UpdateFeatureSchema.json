@@ -1,0 +1,54 @@
+{
+  "title": "UpdateFeature",
+  "description": "describes the required properties to update user's feature flag",
+  "type": "object",
+  "properties": {
+    "userId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9._]{8,12}$",
+      "description": "unique identity key (8-12 characters) created by user to access user's account. Can contain letters, numbers, and the special characters '.' and '_'"
+    },
+    "featureName": {
+      "type": "string",
+      "description": "name of the feature flag to be added"
+    },
+    "featureStatus": {
+      "type": "boolean",
+      "description": "status of the feature flag to be added"
+    },
+    "featureId": {
+      "type": "string",
+      "description": "unique identity key created by system to identify the feature flag"
+    },
+    "createdBy": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9._]{8,12}$",
+      "description": "unique identity key (8-12 characters) created by user to access user's account. Can contain letters, numbers, and the special characters '.' and '_'"
+    },
+    "organisationId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9._]{8}$",
+      "description": "unique identity key created by user to identify the organization. Can contain letters, numbers, and the special characters '.' and '_'"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "timestamp of when the feature flag was created"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "timestamp of when the feature flag was last updated"
+    }
+  },
+  "required": [
+    "userId",
+    "featureName",
+    "featureStatus",
+    "organisationId",
+    "featureId",
+    "createdBy",
+    "createdAt",
+    "updatedAt"
+  ]
+}

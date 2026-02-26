@@ -1,0 +1,26 @@
+{
+  "title": "AddFeature",
+  "description": "describes the required properties to store user's feature flag",
+  "type": "object",
+  "properties": {
+    "userId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9._]{8,12}$",
+      "description": "unique identity key (8-12 characters) created by user to access user's account. Can contain letters, numbers, and the special characters '.' and '_'"
+    },
+    "featureName": {
+      "type": "string",
+      "description": "name of the feature flag to be added"
+    },
+    "featureStatus": {
+      "type": "boolean",
+      "description": "status of the feature flag to be added"
+    },
+    "organisationId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9._]{8}$",
+      "description": "unique identity key created by user to identify the organization. Can contain letters, numbers, and the special characters '.' and '_'"
+    }
+  },
+  "required": ["userId", "featureName", "featureStatus", "organisationId"]
+}

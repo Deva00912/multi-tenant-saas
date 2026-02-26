@@ -1,0 +1,18 @@
+{
+  "title": "Login user",
+  "description": "Describes properties required to login a user",
+  "type": "object",
+  "properties": {
+    "userId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9._]{8,12}$",
+      "description": "unique identity key (8-12 characters) created by user to access user's account. Can contain letters, numbers, and the special characters '.' and '_'"
+    },
+    "password": {
+      "type": "string",
+      "pattern": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[!@#$%^&*])[A-Za-z\\d!@#$%^&*]{8,}$",
+      "description": "user's password to authenticate"
+    }
+  },
+  "required": ["userId", "password"]
+}
