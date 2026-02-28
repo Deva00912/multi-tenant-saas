@@ -12,6 +12,12 @@ const {
   updateFeatureFlagFeature,
   getOrganisationFeatureFlagsFeature,
 } = require("../Features/FeatureFlag");
+const {
+  getOrganisationDetailsFeature,
+  deleteOrganisationFeature,
+  updateOrganisationFeature,
+  addOrganisationFeature,
+} = require("../Features/Organisation");
 
 const throwError = (message, name) => {
   const error = new Error(message);
@@ -34,7 +40,6 @@ const createUser = async (userData) => {
 };
 
 const getAllUsers = async () => {
-  console.log("get all users started");
   return await getGetAllUsers();
 };
 
@@ -42,7 +47,6 @@ const isUserIdExist = async (userId) => {
   if (!validateUserId(userId)) {
     throwError("Invalid userId", "AuthError");
   }
-
   return await postIsUserIdExists(userId);
 };
 
@@ -62,6 +66,22 @@ const getOrganisationFeatureFlags = async (organisationId) => {
   return await getOrganisationFeatureFlagsFeature(organisationId);
 };
 
+const addOrganisation = async (organisationData) => {
+  return await addOrganisationFeature(organisationData);
+};
+
+const updateOrganisation = async (organisationId, data) => {
+  return await updateOrganisationFeature(organisationId, data);
+};
+
+const deleteOrganisation = async (organisationId) => {
+  return await deleteOrganisationFeature(organisationId);
+};
+
+const getOrganisationDetails = async (organisationId) => {
+  return await getOrganisationDetailsFeature(organisationId);
+};
+
 module.exports = {
   createUser,
   getAllUsers,
@@ -71,4 +91,8 @@ module.exports = {
   updateFeatureFlag,
   deleteFeatureFlag,
   getOrganisationFeatureFlags,
+  addOrganisation,
+  updateOrganisation,
+  deleteOrganisation,
+  getOrganisationDetails,
 };

@@ -1,0 +1,13 @@
+{
+  "title": "doesOrganisationIdExists",
+  "description": "describes the properties required to check the organisation id is existing in database or not",
+  "type": "object",
+  "properties": {
+    "organisationId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9._]{8}$",
+      "description": "unique identity key (8 characters) created by user to access organisation's account. Can contain letters, numbers, and the special characters '.' and '_'"
+    }
+  },
+  "required": ["organisationId"]
+}

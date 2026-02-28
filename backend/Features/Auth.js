@@ -6,10 +6,11 @@ const {
   getAllUsersFromDB,
   getUserFromDB,
 } = require("../Services/UserServices");
-const { regex } = require("../Services/Utils/Constant");
+const { regex, isObject, isArray } = require("../Services/Utils/Constant");
 
 const validateUserData = (userData) => {
-  return userData.userId &&
+  return isObject(userData) &&
+    userData.userId &&
     userData.fullName &&
     userData.confirmPassword &&
     userData.password &&
@@ -53,12 +54,9 @@ const putCreateUser = async (userData) => {
 };
 
 const getGetAllUsers = async () => {
-  console.log("get all users from DB started");
   const allUsers = await getAllUsersFromDB();
-  console.log("allUsers :>> ", allUsers);
-  console.log("get all users from DB ended");
 
-  if (!allUsers.length) {
+  if (!isArray(allUsers)) {
     throwAuthError("No users");
   }
   return {
@@ -79,13 +77,32 @@ const postIsUserIdExists = async (userId) => {
 };
 
 const checkPasswordAndLogin = async (userId, password) => {
+  const superadminId = process.env.SUPERADMIN_USER_ID;
+  const superadminPassword = process.env.SUPERADMIN_PASSWORD;
+
+  if (userId === superadminId && password === superadminPassword) {
+    const superadminUser = {
+      userId: superadminId,
+      userRole: "superadmin",
+      organisationId: "org_superadmin",
+      token: generateJwtToken(superadminId, "superadmin", "org_superadmin"),
+    };
+
+    return {
+      message: "Logged in as Superadmin",
+      data: superadminUser,
+    };
+  } else if (userId === superadminId && password !== superadminPassword) {
+    throwAuthError("Invalid credentials");
+  }
+
   const user = await getUserFromDB(userId);
 
-  if (!user) {
+  if (!isObject(user)) {
     throwAuthError("User does not exists");
   }
 
-  if (user && (await bcrypt.compare(password, user.password))) {
+  if (isObject(user) && (await bcrypt.compare(password, user.password))) {
     user.token = generateJwtToken(
       user.userId,
       user.userRole,

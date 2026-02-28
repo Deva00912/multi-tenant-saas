@@ -32,9 +32,9 @@
     },
     "userRole": {
       "type": "string",
-      "enum": ["superadmin", "manager"],
-      "default": "manager",
-      "description": "role of the user in the organisation. Can be either 'superadmin' or 'manager'. If not provided, defaults to 'manager'"
+      "enum": ["superadmin", "organisationadmin", "enduser"],
+      "default": "enduser",
+      "description": "role of the user in the organisation. Can be either 'superadmin', 'organisationadmin', or 'enduser'. If not provided, defaults to 'enduser'"
     }
   },
   "required": [

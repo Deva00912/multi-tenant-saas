@@ -26,6 +26,8 @@ const userModel = new mongoose.Schema(
 
     userRole: {
       type: String,
+      enum: ["superadmin", "organisationadmin", "enduser"],
+      default: "enduser",
       required: true,
     },
 

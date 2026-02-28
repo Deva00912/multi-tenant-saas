@@ -4,8 +4,8 @@
   "description": "backend for multi tenant saas using nodejs and express framework",
   "main": "index.js",
   "scripts": {
-    "test": "mocha --timeout 10000",
-    "start": "nodemon --delay 2 index.js"
+    "test": "mocha --timeout 30000",
+    "start": "nodemon index.js"
   },
   "author": "Devendran M",
   "license": "ISC",

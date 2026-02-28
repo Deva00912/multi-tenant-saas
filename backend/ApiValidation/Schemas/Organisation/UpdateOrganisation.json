@@ -1,0 +1,50 @@
+{
+  "title": "UpdateOrganisation",
+  "description": "describes the required properties to update organisation details",
+  "type": "object",
+  "properties": {
+    "organisationId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9._]{8}$",
+      "description": "unique identity key created by user to identify the organization. Can contain letters, numbers, and the special characters '.' and '_'"
+    },
+    "organisationName": {
+      "type": "string",
+      "description": "name of the organisation to be added"
+    },
+    "organisationAdminId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9._]{0,12}$",
+      "description": "unique identity key created by user to identify the organization. Can contain letters, numbers, and the special characters '.' and '_'"
+    },
+    "organisationSuperAdminId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9._]{8,12}$",
+      "description": "unique identity key created by user to identify the organization. Can contain letters, numbers, and the special characters '.' and '_'"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["pending_admin", "active", "suspended", "inactive"],
+      "description": "status of the organisation"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "timestamp of when the organisation was created"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "timestamp of when the organisation was last updated"
+    }
+  },
+  "required": [
+    "organisationId",
+    "organisationName",
+    "organisationAdminId",
+    "organisationSuperAdminId",
+    "status",
+    "createdAt",
+    "updatedAt"
+  ]
+}

@@ -5,6 +5,7 @@ const { registerRouter } = require("./Routes/Register/Register");
 const { loginRouter } = require("./Routes/Login/Login");
 const { featureFlagRouter } = require("./Routes/FeatureFlags/FeatureFlag");
 const { FeatureFlag } = require("./Services/Models/FeatureFlagModel");
+const { organisationRouter } = require("./Routes/Organisation/Organisation");
 require("dotenv").config();
 
 const app = express();
@@ -36,6 +37,7 @@ app.use((req, res, next) => {
 app.use("/register", registerRouter);
 app.use("/login", loginRouter);
 app.use("/featureFlags", featureFlagRouter);
+app.use("/organisation", organisationRouter);
 
 app.get("/health", (req, res) => {
   res.status(200).json({ status: "OK", timestamp: new Date().toISOString() });
@@ -60,12 +62,6 @@ mongoose
   .connect(process.env.MONGO_URI)
   .then(async () => {
     console.log("MongoDB connected");
-
-    // Sync indexes on startup
-    if (process.env.NODE_ENV === "development") {
-      await FeatureFlag.syncIndexes();
-      console.log("Indexes synced");
-    }
   })
   .catch((err) => console.error("MongoDB connection error:", err));
 

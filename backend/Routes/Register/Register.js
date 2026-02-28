@@ -15,7 +15,7 @@ const identifyAuthError = (error) => {
   if (error.name === "AuthError") {
     return { statusCode: 400, message: error.message };
   } else {
-    console.log({ error });
+    ({ error });
     return { statusCode: 500, message: error.message };
   }
 };
@@ -56,9 +56,7 @@ registerRouter.put(
 
 registerRouter.get("/getUsers", async (req, res) => {
   try {
-    console.log("getUsers called");
     const response = await getAllUsers();
-    console.log("get all users ended");
     return res.status(200).json({ ...response, ackStatus: "completed" });
   } catch (error) {
     return res

@@ -9,6 +9,9 @@ const {
 } = require("../../Repository/Controller.js");
 
 const identifyFeatureFlagErrors = (error) => {
+  if (error.code === 11000) {
+    return { statusCode: 400, message: "Feature flag already exists" };
+  }
   if (error.name === "FeatureFlagError") {
     return { statusCode: 400, message: error.message };
   } else {
@@ -17,7 +20,6 @@ const identifyFeatureFlagErrors = (error) => {
 };
 
 const featureFlagRouter = express.Router();
-
 featureFlagRouter.put(
   "/addFeatureFlag",
   validateSchema("addFeatureFlag"),
@@ -43,7 +45,6 @@ featureFlagRouter.patch(
   async (req, res) => {
     try {
       const data = { ...req.body };
-
       const response = await updateFeatureFlag(data?.featureId, data);
       return res.status(200).json({ ...response, ackStatus: "completed" });
     } catch (error) {
@@ -92,20 +93,3 @@ featureFlagRouter.post(
 module.exports = {
   featureFlagRouter,
 };
-
-/**
- * {
-  "featureId" : "69a06a6d67fdd791140a59ea",
-
-    "userId":"johndoe123_",
-    "featureName": "Water Facility - Update",
-    "featureStatus": true,
-    "organisationId": "organ123",
-    "createdBy": "johndoe123_",
-    "_id": "69a06a6d67fdd791140a59ea",
-    "createdAt": "2026-02-26T15:44:45.977Z",
-    "updatedAt": "2026-02-26T15:44:45.977Z",
-    "__v": 0
-  
-}
- */

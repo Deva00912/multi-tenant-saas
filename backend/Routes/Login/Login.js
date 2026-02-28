@@ -21,7 +21,6 @@ loginRouter.post(
       const response = await validateLogin(userId, password);
       return res.status(200).json({ ...response, ackStatus: "completed" });
     } catch (error) {
-      console.log("error", error);
       const result = identifyAuthError(error);
       return res
         .status(result.statusCode)

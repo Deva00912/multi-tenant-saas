@@ -5,6 +5,8 @@ const {
   deleteFeatureFlagInDB,
   getOrganisationFeatureFlagsFromDB,
 } = require("../Services/FeatureFlag");
+const { findOrganisationById } = require("../Services/Organisation");
+const { isObject, isArray } = require("../Services/Utils/Constant");
 
 const throwFeatureFlagError = (message) => {
   const error = new Error(message);
@@ -13,28 +15,31 @@ const throwFeatureFlagError = (message) => {
 };
 
 const addFeatureFlagFeature = async (feature) => {
-  if (!feature || !feature.featureName) {
+  if (!isObject(feature) || !feature?.featureName) {
     throwFeatureFlagError("Feature cannot be empty");
+  }
+
+  if (!feature.userId) {
+    throwFeatureFlagError("UserId is required");
+  }
+
+  if (!feature.organisationId) {
+    throwFeatureFlagError("OrganisationId is required");
   }
   feature.createdBy = feature?.userId;
   const res = await addFeatureFlagInDB(feature);
-  console.log({ res });
-  return { message: "Feature Added!" };
+  return { message: "Feature Added!", data: res };
 };
 
 const updateFeatureFlagFeature = async (featureId, data) => {
-  console.log({ featureId, data });
   if (!featureId) {
-    console.log("np featureId");
-    throwFeatureFlagError("Feature not found!");
+    throwFeatureFlagError("FeatureId is required");
   }
-  if (!data) {
-    console.log("no feature data");
+  if (!isObject(data)) {
     throwFeatureFlagError("Feature cannot be empty");
   }
   const featureByFeatureId = await findFeatureFlagByFeatureId(featureId);
-  if (!featureByFeatureId) {
-    console.log("feature not found by featureId");
+  if (!isObject(featureByFeatureId)) {
     throwFeatureFlagError("Feature not found!");
   }
   const updatedFeature = await updateFeatureFlagInDB(featureId, data);
@@ -44,10 +49,10 @@ const updateFeatureFlagFeature = async (featureId, data) => {
 
 const deleteFeatureFlagFeature = async (featureId) => {
   if (!featureId) {
-    throwFeatureFlagError("Feature not found!");
+    throwFeatureFlagError("FeatureId cannot be empty!");
   }
   const response = await findFeatureFlagByFeatureId(featureId);
-  if (!response) {
+  if (!isObject(response)) {
     throwFeatureFlagError("Feature not found!");
   }
   const deletedFeature = await deleteFeatureFlagInDB(featureId);
@@ -55,8 +60,15 @@ const deleteFeatureFlagFeature = async (featureId) => {
 };
 
 const getOrganisationFeatureFlagsFeature = async (organisationId) => {
+  if (!organisationId) {
+    throwFeatureFlagError("OrganisationId is required");
+  }
+  const organisation = await findOrganisationById(organisationId);
+  if (!isObject(organisation)) {
+    throwFeatureFlagError("Organisation not found!");
+  }
   const response = await getOrganisationFeatureFlagsFromDB(organisationId);
-  if (!response.length) {
+  if (!isArray(response)) {
     throwFeatureFlagError("No Features");
   }
   return { message: "Organisation Features", data: response };

@@ -20,7 +20,6 @@ const deleteFeatureFlagInDB = async (featureId) => {
 };
 
 const findFeatureFlagByFeatureId = async (featureId) => {
-  console.log("featureId from findFeatureFlagByFeatureId:", featureId);
   return await FeatureFlag.findOne({ featureId: featureId });
 };
 

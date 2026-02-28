@@ -1,0 +1,32 @@
+{
+  "title": "AddOrganisation",
+  "description": "describes the required properties to store organisation details",
+  "type": "object",
+  "properties": {
+    "organisationId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9._]{8}$",
+      "description": "unique identity key created by user to identify the organization. Can contain letters, numbers, and the special characters '.' and '_'"
+    },
+    "organisationName": {
+      "type": "string",
+      "description": "name of the organisation to be added"
+    },
+    "organisationAdminId": {
+      "type": ["string", "null"],
+      "pattern": "^[a-zA-Z0-9._]{0,12}$",
+      "description": "unique identity key created by user to identify the organization. Can contain letters, numbers, and the special characters '.' and '_'"
+    },
+    "organisationSuperAdminId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9._]{8,12}$",
+      "description": "unique identity key created by user to identify the organization. Can contain letters, numbers, and the special characters '.' and '_'"
+    }
+  },
+  "required": [
+    "organisationId",
+    "organisationName",
+    "organisationAdminId",
+    "organisationSuperAdminId"
+  ]
+}
