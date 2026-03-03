@@ -1,0 +1,130 @@
+/* InputBox.css */
+
+.inputbox-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.input-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #333;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.required {
+  color: #dc3545;
+  margin-left: 4px;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.input-icon {
+  position: absolute;
+  left: 15px;
+  color: #999;
+  z-index: 1;
+  font-size: 1rem;
+}
+
+.inputbox-field {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: white;
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+.inputbox-field:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.inputbox-field.input-error {
+  border-color: #dc3545;
+}
+
+.inputbox-field.input-error:focus {
+  border-color: #dc3545;
+  box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1);
+}
+
+/* With icon - add left padding */
+.input-wrapper:not(.no-icon) .inputbox-field {
+  padding-left: 45px;
+}
+
+/* Without icon - normal padding */
+.input-wrapper.no-icon .inputbox-field {
+  padding-left: 16px;
+}
+
+/* Password inputs need extra right padding for native toggle */
+.inputbox-field[type="password"] {
+  padding-right: 45px;
+}
+
+/* Password toggle button */
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  font-size: 1.2rem;
+  color: #666;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  transition: background-color 0.3s ease;
+}
+
+.password-toggle:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Hint text */
+.input-hint {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.8rem;
+  color: #999;
+}
+
+/* Error message */
+.input-error-message {
+  color: #dc3545;
+  font-size: 0.85rem;
+  margin-top: 4px;
+  margin-left: 4px;
+}
+
+/* Disabled state */
+.inputbox-field:disabled {
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Placeholder styling */
+.inputbox-field::placeholder {
+  color: #aaa;
+  font-size: 0.95rem;
+}
