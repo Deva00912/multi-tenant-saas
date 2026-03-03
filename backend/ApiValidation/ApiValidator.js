@@ -11,6 +11,7 @@ const updateFeatureSchema = require("./Schemas/FeatureFlag/UpdateFeatureSchema.j
 const addOrganisationSchema = require("./Schemas/Organisation/AddOrganisation.json");
 const updateOrganisationSchema = require("./Schemas/Organisation/UpdateOrganisation.json");
 const checkOrganisationIdSchema = require("./Schemas/Organisation/CheckOrganisationId.json");
+const getSuperAdminOrganisationsSchema = require("./Schemas/Organisation/GetSuperAdminOrganisations.json");
 
 ajv.addSchema(loginUserSchema, "loginUser");
 ajv.addSchema(registerUserSchema, "registerUser");
@@ -20,6 +21,7 @@ ajv.addSchema(updateFeatureSchema, "updateFeatureFlag");
 ajv.addSchema(addOrganisationSchema, "addOrganisation");
 ajv.addSchema(updateOrganisationSchema, "updateOrganisation");
 ajv.addSchema(checkOrganisationIdSchema, "checkOrganisationId");
+ajv.addSchema(getSuperAdminOrganisationsSchema, "getSuperAdminOrganisations");
 
 const errorResponses = (schemaErrors) => {
   const error = schemaErrors.map((error, index) => {

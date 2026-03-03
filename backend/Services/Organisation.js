@@ -29,10 +29,15 @@ const getOrganisationFromDB = async (organisationId) => {
   return await Organisation.find({ organisationId: organisationId });
 };
 
+const getSuperAdminOrganisationsFromDB = async (superAdminId) => {
+  return await Organisation.find({ organisationSuperAdminId: superAdminId });
+};
+
 module.exports = {
   addOrganisationInDB,
   updateOrganisationInDB,
   deleteOrganisationInDB,
   findOrganisationById,
   getOrganisationFromDB,
+  getSuperAdminOrganisationsFromDB,
 };

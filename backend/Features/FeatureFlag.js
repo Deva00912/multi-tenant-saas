@@ -6,7 +6,7 @@ const {
   getOrganisationFeatureFlagsFromDB,
 } = require("../Services/FeatureFlag");
 const { findOrganisationById } = require("../Services/Organisation");
-const { isObject, isArray } = require("../Services/Utils/Constant");
+const { isValidObject, isValidArray } = require("../Services/Utils/Constant");
 
 const throwFeatureFlagError = (message) => {
   const error = new Error(message);
@@ -15,7 +15,7 @@ const throwFeatureFlagError = (message) => {
 };
 
 const addFeatureFlagFeature = async (feature) => {
-  if (!isObject(feature) || !feature?.featureName) {
+  if (!isValidObject(feature) || !feature?.featureName) {
     throwFeatureFlagError("Feature cannot be empty");
   }
 
@@ -35,11 +35,11 @@ const updateFeatureFlagFeature = async (featureId, data) => {
   if (!featureId) {
     throwFeatureFlagError("FeatureId is required");
   }
-  if (!isObject(data)) {
+  if (!isValidObject(data)) {
     throwFeatureFlagError("Feature cannot be empty");
   }
   const featureByFeatureId = await findFeatureFlagByFeatureId(featureId);
-  if (!isObject(featureByFeatureId)) {
+  if (!isValidObject(featureByFeatureId)) {
     throwFeatureFlagError("Feature not found!");
   }
   const updatedFeature = await updateFeatureFlagInDB(featureId, data);
@@ -52,7 +52,7 @@ const deleteFeatureFlagFeature = async (featureId) => {
     throwFeatureFlagError("FeatureId cannot be empty!");
   }
   const response = await findFeatureFlagByFeatureId(featureId);
-  if (!isObject(response)) {
+  if (!isValidObject(response)) {
     throwFeatureFlagError("Feature not found!");
   }
   const deletedFeature = await deleteFeatureFlagInDB(featureId);
@@ -64,11 +64,11 @@ const getOrganisationFeatureFlagsFeature = async (organisationId) => {
     throwFeatureFlagError("OrganisationId is required");
   }
   const organisation = await findOrganisationById(organisationId);
-  if (!isObject(organisation)) {
+  if (!isValidObject(organisation)) {
     throwFeatureFlagError("Organisation not found!");
   }
   const response = await getOrganisationFeatureFlagsFromDB(organisationId);
-  if (!isArray(response)) {
+  if (!isValidArray(response)) {
     throwFeatureFlagError("No Features");
   }
   return { message: "Organisation Features", data: response };

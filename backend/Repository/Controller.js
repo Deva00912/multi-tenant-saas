@@ -17,6 +17,7 @@ const {
   deleteOrganisationFeature,
   updateOrganisationFeature,
   addOrganisationFeature,
+  getSuperAdminOrganisationsFeature,
 } = require("../Features/Organisation");
 
 const throwError = (message, name) => {
@@ -82,6 +83,10 @@ const getOrganisationDetails = async (organisationId) => {
   return await getOrganisationDetailsFeature(organisationId);
 };
 
+const getSuperAdminOrganisations = async (superAdminId) => {
+  return await getSuperAdminOrganisationsFeature(superAdminId);
+};
+
 module.exports = {
   createUser,
   getAllUsers,
@@ -95,4 +100,5 @@ module.exports = {
   updateOrganisation,
   deleteOrganisation,
   getOrganisationDetails,
+  getSuperAdminOrganisations,
 };

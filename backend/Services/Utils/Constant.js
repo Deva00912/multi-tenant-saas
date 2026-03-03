@@ -41,7 +41,7 @@ const generateRandomOrganisationId = () => {
   return formats[Math.floor(Math.random() * formats.length)];
 };
 
-function isObject(value) {
+function isValidObject(value) {
   return (
     typeof value === "object" &&
     value !== null &&
@@ -50,14 +50,14 @@ function isObject(value) {
   );
 }
 
-function isArray(value) {
+function isValidArray(value) {
   return Array.isArray(value) && value?.length > 0;
 }
 
 module.exports = {
   regex,
   generateRandomUserId,
-  isObject,
-  isArray,
+  isValidObject,
+  isValidArray,
   generateRandomOrganisationId,
 };

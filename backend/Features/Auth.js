@@ -6,10 +6,14 @@ const {
   getAllUsersFromDB,
   getUserFromDB,
 } = require("../Services/UserServices");
-const { regex, isObject, isArray } = require("../Services/Utils/Constant");
+const {
+  regex,
+  isValidObject,
+  isValidArray,
+} = require("../Services/Utils/Constant");
 
 const validateUserData = (userData) => {
-  return isObject(userData) &&
+  return isValidObject(userData) &&
     userData.userId &&
     userData.fullName &&
     userData.confirmPassword &&
@@ -56,7 +60,7 @@ const putCreateUser = async (userData) => {
 const getGetAllUsers = async () => {
   const allUsers = await getAllUsersFromDB();
 
-  if (!isArray(allUsers)) {
+  if (!isValidArray(allUsers)) {
     throwAuthError("No users");
   }
   return {
@@ -81,10 +85,12 @@ const checkPasswordAndLogin = async (userId, password) => {
   const superadminPassword = process.env.SUPERADMIN_PASSWORD;
 
   if (userId === superadminId && password === superadminPassword) {
+    const encryptedPassword = await bcrypt.hash(superadminPassword, 10);
     const superadminUser = {
       userId: superadminId,
       userRole: "superadmin",
-      organisationId: "org_superadmin",
+      organisationId: "organ123",
+      password: encryptedPassword,
       token: generateJwtToken(superadminId, "superadmin", "org_superadmin"),
     };
 
@@ -98,11 +104,11 @@ const checkPasswordAndLogin = async (userId, password) => {
 
   const user = await getUserFromDB(userId);
 
-  if (!isObject(user)) {
+  if (!isValidObject(user)) {
     throwAuthError("User does not exists");
   }
 
-  if (isObject(user) && (await bcrypt.compare(password, user.password))) {
+  if (isValidObject(user) && (await bcrypt.compare(password, user.password))) {
     user.token = generateJwtToken(
       user.userId,
       user.userRole,

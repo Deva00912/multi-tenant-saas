@@ -6,6 +6,7 @@ const {
   updateOrganisation,
   deleteOrganisation,
   getOrganisationDetails,
+  getSuperAdminOrganisations,
 } = require("../../Repository/Controller.js");
 
 const identifyOrganisationErrors = (error) => {
@@ -82,6 +83,24 @@ organisationRouter.post(
     try {
       const organisationId = req.body.organisationId;
       const response = await getOrganisationDetails(organisationId);
+      return res.status(200).json({ ...response, ackStatus: "completed" });
+    } catch (error) {
+      const result = identifyOrganisationErrors(error);
+      return res
+        .status(result.statusCode)
+        .json({ message: result.message, data: [], ackStatus: "completed" });
+    }
+  },
+);
+
+organisationRouter.post(
+  "/getSuperAdminOrganisations",
+  validateSchema("getSuperAdminOrganisations"),
+  jwtAuth,
+  async (req, res) => {
+    try {
+      const superAdminId = req.body.superAdminId;
+      const response = await getSuperAdminOrganisations(superAdminId);
       return res.status(200).json({ ...response, ackStatus: "completed" });
     } catch (error) {
       const result = identifyOrganisationErrors(error);
