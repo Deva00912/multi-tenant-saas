@@ -1,0 +1,451 @@
+/* Login.css */
+
+.login-container {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Left side - Branding */
+.login-branding {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.branding-content {
+  max-width: 400px;
+  padding: 40px;
+  position: relative;
+  z-index: 2;
+  color: white;
+}
+
+.branding-title {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  line-height: 1.2;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.branding-subtitle {
+  font-size: 1.1rem;
+  margin-bottom: 40px;
+  opacity: 0.9;
+  line-height: 1.6;
+}
+
+.branding-features {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+}
+
+.feature-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  font-size: 14px;
+}
+
+/* Decorative circles */
+.branding-decoration {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+}
+
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.circle-1 {
+  width: 300px;
+  height: 300px;
+  top: -150px;
+  right: -150px;
+}
+
+.circle-2 {
+  width: 200px;
+  height: 200px;
+  bottom: -100px;
+  left: -100px;
+}
+
+.circle-3 {
+  width: 150px;
+  height: 150px;
+  bottom: 50px;
+  right: 50px;
+}
+
+/* Right side - Form */
+.login-form-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  padding: 40px;
+}
+
+.login-form-container {
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.login-title {
+  font-size: 2.5rem;
+  color: #333;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.login-subtitle {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+/* Form elements */
+.input-group {
+  margin-bottom: 25px;
+}
+
+.input-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #333;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 15px;
+  color: #999;
+  z-index: 1;
+  font-size: 1rem;
+}
+
+.login-input {
+  width: 100%;
+  padding: 12px 45px 12px 45px !important;
+  border: 2px solid #e0e0e0 !important;
+  border-radius: 10px !important;
+  font-size: 0.95rem !important;
+  transition: all 0.3s ease !important;
+  background: white !important;
+}
+
+.login-input:focus {
+  border-color: #667eea !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1) !important;
+}
+
+.input-hint {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.8rem;
+  color: #999;
+}
+
+/* Login options */
+.login-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #666;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.remember-me input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.forgot-password {
+  color: #667eea;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.3s ease;
+}
+
+.forgot-password:hover {
+  color: #764ba2;
+  text-decoration: underline;
+}
+
+/* Login button */
+.login-button {
+  width: 100% !important;
+  padding: 14px !important;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 10px !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+  margin: 0 !important;
+}
+
+.login-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+}
+
+.login-button.loading {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Login footer */
+.login-footer {
+  text-align: center;
+  margin-top: 25px;
+}
+
+.signup-prompt {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.signup-prompt a {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.signup-prompt a:hover {
+  color: #764ba2;
+  text-decoration: underline;
+}
+
+/* Divider */
+.login-divider {
+  position: relative;
+  text-align: center;
+  margin: 30px 0;
+}
+
+.login-divider::before,
+.login-divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 45%;
+  height: 1px;
+  background: #e0e0e0;
+}
+
+.login-divider::before {
+  left: 0;
+}
+
+.login-divider::after {
+  right: 0;
+}
+
+.login-divider span {
+  background: white;
+  padding: 0 10px;
+  color: #999;
+  font-size: 0.85rem;
+}
+
+/* Social login */
+.social-login {
+  display: flex;
+  gap: 15px;
+}
+
+.social-button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  background: white;
+  color: #333;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.social-button:hover {
+  border-color: #667eea;
+  background: #f8f9ff;
+}
+
+.social-button.google:hover {
+  border-color: #ea4335;
+}
+
+.social-button.github:hover {
+  border-color: #333;
+}
+
+.social-icon {
+  font-weight: 600;
+}
+
+/* Responsive design */
+@media (max-width: 968px) {
+  .login-container {
+    flex-direction: column;
+  }
+
+  .login-branding {
+    display: none;
+  }
+
+  .login-form-wrapper {
+    padding: 20px;
+  }
+
+  .login-title {
+    font-size: 2rem;
+  }
+}
+
+/* Animation keyframes */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.login-form-container {
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* Remove icon spacing */
+.input-wrapper.no-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.login-input.no-icon-input {
+  width: 100%;
+  padding: 12px 16px !important; /* Remove left padding for icon */
+  border: 2px solid #e0e0e0 !important;
+  border-radius: 10px !important;
+  font-size: 0.95rem !important;
+  transition: all 0.3s ease !important;
+  background: white !important;
+}
+
+/* Ensure placeholder text is left-aligned */
+.login-input.no-icon-input::placeholder {
+  text-align: left;
+}
+
+.input-wrapper.no-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.login-input.no-icon-input {
+  width: 100%;
+  padding: 12px 16px !important;
+  border: 2px solid #e0e0e0 !important;
+  border-radius: 10px !important;
+  font-size: 0.95rem !important;
+  transition: all 0.3s ease !important;
+  background: white !important;
+  line-height: normal !important;
+  /* Ensure proper height for the input */
+  height: auto !important;
+  min-height: 48px;
+}
+
+/* Ensure the password input has enough padding on the right for the native toggle */
+.login-input.no-icon-input[type="password"] {
+  padding-right: 45px !important; /* Make space for native password toggle */
+}
+
+/* Remove any custom button styles that might interfere */
+.input-wrapper.no-icon button,
+.input-wrapper.no-icon .password-toggle {
+  display: none;
+}
+
+/* Fix the input wrapper to not clip the native toggle */
+.input-wrapper.no-icon {
+  overflow: visible;
+}
+
+/* Ensure the input field itself doesn't clip the native toggle */
+.login-input.no-icon-input {
+  overflow: visible;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* For Chrome/Edge/Safari - ensure native toggle is visible */
+.login-input.no-icon-input::-webkit-credentials-auto-fill-button,
+.login-input.no-icon-input::-webkit-password-toggle-button {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
