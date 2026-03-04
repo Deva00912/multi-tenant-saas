@@ -27,10 +27,21 @@ const getOrganisationFeatureFlagsFromDB = async (organisationId) => {
   return await FeatureFlag.find({ organisationId: organisationId });
 };
 
+const getOrganisationFeatureFlagFromDB = async (
+  organisationId,
+  featureName,
+) => {
+  return await FeatureFlag.find({
+    organisationId: organisationId,
+    featureName: featureName,
+  });
+};
+
 module.exports = {
   addFeatureFlagInDB,
   updateFeatureFlagInDB,
   deleteFeatureFlagInDB,
   findFeatureFlagByFeatureId,
   getOrganisationFeatureFlagsFromDB,
+  getOrganisationFeatureFlagFromDB,
 };

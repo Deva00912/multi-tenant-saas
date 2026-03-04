@@ -6,6 +6,7 @@ const {
   updateFeatureFlag,
   deleteFeatureFlag,
   getOrganisationFeatureFlags,
+  getFeatureFlagFromOrganisation,
 } = require("../../Repository/Controller.js");
 
 const identifyFeatureFlagErrors = (error) => {
@@ -89,6 +90,23 @@ featureFlagRouter.post(
     }
   },
 );
+
+featureFlagRouter.post("/checkfeatureFlag/", async (req, res) => {
+  try {
+    const organisationId = req.body.organisationId;
+    const featureName = req.body.featureName;
+    const response = await getFeatureFlagFromOrganisation(
+      organisationId,
+      featureName,
+    );
+    return res.status(200).json({ ...response, ackStatus: "completed" });
+  } catch (error) {
+    const result = identifyFeatureFlagErrors(error);
+    return res
+      .status(result.statusCode)
+      .json({ message: result.message, data: [], ackStatus: "completed" });
+  }
+});
 
 module.exports = {
   featureFlagRouter,

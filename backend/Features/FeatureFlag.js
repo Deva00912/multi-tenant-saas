@@ -4,6 +4,7 @@ const {
   updateFeatureFlagInDB,
   deleteFeatureFlagInDB,
   getOrganisationFeatureFlagsFromDB,
+  getOrganisationFeatureFlagFromDB,
 } = require("../Services/FeatureFlag");
 const { findOrganisationById } = require("../Services/Organisation");
 const { isValidObject, isValidArray } = require("../Services/Utils/Constant");
@@ -74,9 +75,34 @@ const getOrganisationFeatureFlagsFeature = async (organisationId) => {
   return { message: "Organisation Features", data: response };
 };
 
+const getFeatureFlagFromOrganisationFeature = async (
+  organisationId,
+  featureName,
+) => {
+  if (!organisationId) {
+    throwFeatureFlagError("OrganisationId is required");
+  }
+  if (!featureName) {
+    throwFeatureFlagError("FeatureName is required");
+  }
+  const organisation = await findOrganisationById(organisationId);
+  if (!isValidObject(organisation)) {
+    throwFeatureFlagError("Organisation not found!");
+  }
+  const response = await getOrganisationFeatureFlagFromDB(
+    organisationId,
+    featureName?.toLowerCase(),
+  );
+  if (!isValidArray(response)) {
+    throwFeatureFlagError("Feature not found");
+  }
+  return { message: "Feature found", data: response };
+};
+
 module.exports = {
   addFeatureFlagFeature,
   updateFeatureFlagFeature,
   deleteFeatureFlagFeature,
   getOrganisationFeatureFlagsFeature,
+  getFeatureFlagFromOrganisationFeature,
 };

@@ -11,6 +11,7 @@ const {
   deleteFeatureFlagFeature,
   updateFeatureFlagFeature,
   getOrganisationFeatureFlagsFeature,
+  getFeatureFlagFromOrganisationFeature,
 } = require("../Features/FeatureFlag");
 const {
   getOrganisationDetailsFeature,
@@ -67,6 +68,13 @@ const getOrganisationFeatureFlags = async (organisationId) => {
   return await getOrganisationFeatureFlagsFeature(organisationId);
 };
 
+const getFeatureFlagFromOrganisation = async (organisationId, featureName) => {
+  return await getFeatureFlagFromOrganisationFeature(
+    organisationId,
+    featureName,
+  );
+};
+
 const addOrganisation = async (organisationData) => {
   return await addOrganisationFeature(organisationData);
 };
@@ -101,4 +109,5 @@ module.exports = {
   deleteOrganisation,
   getOrganisationDetails,
   getSuperAdminOrganisations,
+  getFeatureFlagFromOrganisation,
 };
