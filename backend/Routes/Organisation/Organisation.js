@@ -78,7 +78,6 @@ organisationRouter.delete(
 organisationRouter.post(
   "/checkOrganisationId/",
   validateSchema("checkOrganisationId"),
-  jwtAuth,
   async (req, res) => {
     try {
       const organisationId = req.body.organisationId;
