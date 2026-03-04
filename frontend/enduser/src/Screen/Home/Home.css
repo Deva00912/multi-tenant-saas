@@ -1,0 +1,380 @@
+/* UserFeatureCheck.css */
+
+.user-check-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+}
+
+.user-check-card {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 500px;
+  padding: 40px;
+  animation: fadeIn 0.6s ease-out;
+}
+
+.user-check-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.user-check-title {
+  font-size: 2rem;
+  color: #333;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.user-check-subtitle {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.user-check-form {
+  margin-bottom: 30px;
+}
+
+.org-toggle {
+  margin-bottom: 20px;
+  padding: 10px;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  color: #333;
+  font-size: 0.9rem;
+}
+
+.toggle-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.feature-input-group {
+  margin-bottom: 20px;
+}
+
+.result-container {
+  margin-top: 30px;
+  padding: 20px;
+  border-radius: 12px;
+  animation: slideIn 0.3s ease-out;
+}
+
+.result-container.enabled {
+  background: #d4edda;
+  border: 1px solid #c3e6cb;
+}
+
+.result-container.disabled {
+  background: #f8d7da;
+  border: 1px solid #f5c6cb;
+}
+
+.result-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.result-icon {
+  font-size: 1.5rem;
+}
+
+.result-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.result-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.result-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+}
+
+.result-label {
+  color: #666;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.result-value {
+  color: #333;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.result-status {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.status-enabled {
+  background: #28a745;
+  color: white;
+}
+
+.status-disabled {
+  background: #dc3545;
+  color: white;
+}
+
+.timestamp {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.feature-examples {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.examples-title {
+  color: #666;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.example-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.example-tag {
+  background: #f0f0f0;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 0.8rem;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.example-tag:hover {
+  background: #667eea;
+  color: white;
+  border-color: #667eea;
+  transform: translateY(-2px);
+}
+
+.user-check-footer {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.footer-text {
+  color: #999;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .user-check-card {
+    padding: 20px;
+  }
+
+  .user-check-title {
+    font-size: 1.5rem;
+  }
+
+  .result-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+}
+
+/* Add to UserFeatureCheck.css */
+
+.history-section {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.history-title {
+  font-size: 1.1rem;
+  color: #333;
+  font-weight: 600;
+}
+
+.clear-history-btn {
+  background: none;
+  border: 1px solid #dc3545;
+  color: #dc3545;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.clear-history-btn:hover {
+  background: #dc3545;
+  color: white;
+}
+
+.org-history {
+  margin-bottom: 15px;
+  padding: 10px;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.org-history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.org-id {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #495057;
+  font-family: monospace;
+}
+
+.clear-org-btn {
+  background: none;
+  border: none;
+  color: #999;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.clear-org-btn:hover {
+  background: #e9ecef;
+  color: #dc3545;
+}
+
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.feature-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  background: white;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.feature-item:hover {
+  transform: translateX(2px);
+  border-color: #667eea;
+  box-shadow: 0 2px 4px rgba(102, 126, 234, 0.1);
+}
+
+.feature-item.enabled {
+  border-left: 3px solid #28a745;
+}
+
+.feature-item.disabled {
+  border-left: 3px solid #dc3545;
+}
+
+.feature-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.feature-name {
+  font-size: 0.9rem;
+  color: #333;
+  font-weight: 500;
+}
+
+.feature-status-badge {
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.feature-status-badge.enabled {
+  background: #d4edda;
+  color: #28a745;
+}
+
+.feature-status-badge.disabled {
+  background: #f8d7da;
+  color: #dc3545;
+}
+
+.feature-time {
+  font-size: 0.7rem;
+  color: #999;
+}
