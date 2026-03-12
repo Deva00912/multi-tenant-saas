@@ -22,7 +22,6 @@ function Login(props) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     if (!validateLoginData()) {
       return toast.error("Entered details is wrong!");
     }
@@ -78,15 +77,6 @@ function Login(props) {
               datacy="password"
               noIcon
             />
-
-            <div className="login-options">
-              <label className="remember-me">
-                <input type="checkbox" /> Remember me
-              </label>
-              <a href="/forgot-password" className="forgot-password">
-                Forgot password?
-              </a>
-            </div>
 
             <Button
               type="submit"
