@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { connect } from "react-redux";
 import { toast } from "react-toastify";
-import BrandingSection from "../../Component/BrandinSection/BrandingSection";
+import BrandingSection from "../../Component/BrandingSection/BrandingSection";
 import Button from "../../Component/Button/Button";
 import InputBox from "../../Component/InputBox/InputBox";
 import { logInUser } from "../../Redux/Authentication/action";

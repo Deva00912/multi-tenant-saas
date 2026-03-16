@@ -35,6 +35,7 @@ self.addEventListener("activate", (event) => {
       .keys()
       .then((cacheNames) => {
         return Promise.all(
+          // eslint-disable-next-line
           cacheNames.map((cacheName) => {
             if (cacheName !== CACHE_NAME && cacheName !== API_CACHE_NAME) {
               console.log("Deleting old cache:", cacheName);
